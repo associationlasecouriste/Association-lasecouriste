@@ -1,23 +1,43 @@
 # La Secouriste — site de l'association
 
-Site vitrine statique (HTML / CSS / JS, sans dépendance) de l'association de secourisme **La Secouriste**.
+Site statique (HTML / CSS / JS, sans dépendance), pensé d'abord pour téléphone.
+Couleurs : bleu ciel, blanc, or.
 
 ## Structure
 
-- `index.html` — page d'accueil (association, actions, formations, bons gestes, bénévolat, contact)
-- `mentions-legales.html` — mentions légales
-- `styles.css` — styles
-- `script.js` — menu mobile, filtres des formations, formulaire de contact (via messagerie)
-- `assets/logo.svg` — logo
+```
+index.html        Page unique (Accueil, Missions, Galerie, Soutenir, Contact)
+css/style.css     Styles
+js/config.js      ⚙️  Clé Monetbil, lien Koltobox, contacts
+js/photos.js      📷  Liste des photos et leur catégorie
+js/main.js        Galerie, animations, logique de paiement
+images/           accueil/ formations/ interventions/ equipe/ evenements/
+```
 
-## À personnaliser
+## Ajouter les photos
 
-- E-mail de contact : constante `CONTACT_EMAIL` en haut de `script.js`
-- Mentions légales : siège social, n° RNA, responsable de publication
-- Contenu des formations (durées, tarifs, dates)
+1. Déposer chaque photo dans le dossier de sa catégorie (`images/formations/…`).
+2. La référencer dans `js/photos.js`.
+Tant qu'une photo manque, un visuel bleu ciel/or s'affiche à sa place.
 
-## Mise en ligne
+## Paiement Monetbil → Koltobox
 
-Le site peut être publié avec GitHub Pages : *Settings → Pages → Deploy from a branch → `main` / root*.
+1. Dans `js/config.js`, renseigner `monetbil.serviceKey` (espace Monetbil).
+2. Dans l'espace Monetbil, autoriser l'URL de retour du site.
+3. Renseigner `koltobox.url`.
 
-Pour le voir en local : ouvrir `index.html` dans un navigateur.
+Parcours : le visiteur choisit un montant → paie sur Monetbil → revient sur le
+site avec `status=success` → le bouton **Koltobox** apparaît.
+
+> ⚠️ Sans `monetbil.verifyUrl`, la validation repose sur l'URL de retour, côté
+> navigateur : suffisant pour un don, mais pas pour protéger un contenu payant.
+> Pour une vraie garantie, ajouter un petit script serveur qui interroge l'API
+> Monetbil `checkPayment` et répond `{"verified": true}`, puis indiquer son
+> adresse dans `verifyUrl`.
+
+## Aperçu local
+
+```
+python3 -m http.server 8000
+```
+puis ouvrir http://localhost:8000
