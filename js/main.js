@@ -139,7 +139,7 @@
      Contact
      --------------------------------------------------------- */
   var c = CFG.contact || {};
-  $("#c-whatsapp").href = "https://wa.me/" + (c.whatsapp || "");
+  if ($("#c-whatsapp")) $("#c-whatsapp").href = "https://wa.me/" + (c.whatsapp || "");
   $("#c-phone").href = "tel:" + (c.phone || "");
   $("#c-email").href = "mailto:" + (c.email || "");
   $("#year").textContent = new Date().getFullYear();
