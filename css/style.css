@@ -324,3 +324,4 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 }
 .momo-warning ul { margin: .5rem 0 0; padding-left: 1.1rem; }
 .momo-warning li { margin-bottom: .3rem; }
+.momo-holder { font-size: .92rem; color: var(--ink); margin: 0 0 1rem; }
