@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Secouriste — Association de secourisme</title>
+  <meta name="description" content="La Secouriste : formations aux premiers secours, interventions et sensibilisation. Soutenez l'association.">
+  <meta name="theme-color" content="#5BB8E8">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='38' y='10' width='24' height='80' rx='6' fill='%235BB8E8'/><rect x='10' y='38' width='80' height='24' rx='6' fill='%235BB8E8'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== En-tête ===== -->
+  <header class="topbar" id="topbar">
+    <a href="#accueil" class="brand" aria-label="La Secouriste, accueil">
+      <span class="brand-cross" aria-hidden="true"></span>
+      <span>La <strong>Secouriste</strong></span>
+    </a>
+    <nav class="topnav" aria-label="Navigation principale">
+      <a href="#missions">Missions</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#contact">Contact</a>
+      <a href="#soutenir" class="btn btn-gold btn-sm">Soutenir</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Accueil ===== -->
+    <section class="hero" id="accueil">
+      <div class="hero-bg" data-photo="hero"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Association de secourisme</p>
+        <h1>Chaque geste<br><span class="gold">sauve une vie.</span></h1>
+        <div class="hero-actions">
+          <a href="#soutenir" class="btn btn-gold">Faire un don</a>
+          <a href="#galerie" class="btn btn-ghost">Voir nos actions</a>
+        </div>
+      </div>
+      <a href="#chiffres" class="scroll-hint" aria-label="Défiler"></a>
+    </section>
+
+    <!-- ===== Chiffres ===== -->
+    <section class="stats" id="chiffres">
+      <div class="stat"><span class="stat-num" data-count="500">0</span><span class="stat-label">personnes formées</span></div>
+      <div class="stat"><span class="stat-num" data-count="120">0</span><span class="stat-label">interventions</span></div>
+      <div class="stat"><span class="stat-num" data-count="40">0</span><span class="stat-label">bénévoles</span></div>
+    </section>
+
+    <!-- ===== Missions ===== -->
+    <section class="section" id="missions">
+      <h2 class="section-title">Nos missions</h2>
+      <div class="missions">
+        <article class="mission reveal">
+          <div class="mission-img" data-photo="missions.formations"></div>
+          <div class="mission-body">
+            <span class="mission-icon" aria-hidden="true">✚</span>
+            <h3>Former</h3>
+            <p>Les gestes qui sauvent, pour tous.</p>
+          </div>
+        </article>
+        <article class="mission reveal">
+          <div class="mission-img" data-photo="missions.interventions"></div>
+          <div class="mission-body">
+            <span class="mission-icon" aria-hidden="true">♥</span>
+            <h3>Secourir</h3>
+            <p>Sur le terrain, au plus près des victimes.</p>
+          </div>
+        </article>
+        <article class="mission reveal">
+          <div class="mission-img" data-photo="missions.sensibilisation"></div>
+          <div class="mission-body">
+            <span class="mission-icon" aria-hidden="true">☀</span>
+            <h3>Sensibiliser</h3>
+            <p>Prévenir plutôt que guérir.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Galerie ===== -->
+    <section class="section section-alt" id="galerie">
+      <h2 class="section-title">En images</h2>
+      <div class="filters" role="tablist" aria-label="Filtrer la galerie">
+        <button class="chip active" data-filter="all">Tout</button>
+        <button class="chip" data-filter="formations">Formations</button>
+        <button class="chip" data-filter="interventions">Interventions</button>
+        <button class="chip" data-filter="equipe">Équipe</button>
+        <button class="chip" data-filter="evenements">Événements</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- ===== Soutenir ===== -->
+    <section class="section support" id="soutenir">
+      <h2 class="section-title">Soutenir l'association</h2>
+      <p class="lead">Votre don finance le matériel et les formations.</p>
+
+      <!-- Étape 1 : paiement Monetbil -->
+      <div class="pay-card" id="pay-step">
+        <div class="amounts" id="amounts"></div>
+        <label class="custom-amount">
+          <span>Autre montant</span>
+          <input type="number" id="custom-amount" min="100" step="100" inputmode="numeric" placeholder="FCFA">
+        </label>
+        <form id="monetbil-form" method="post" data-monetbil="form">
+          <input type="hidden" name="amount" id="mb-amount">
+          <input type="hidden" name="item_ref" id="mb-item-ref">
+          <input type="hidden" name="payment_ref" id="mb-payment-ref">
+          <input type="hidden" name="return_url" id="mb-return-url">
+          <button type="submit" class="btn btn-gold btn-block" id="pay-btn">
+            Payer avec Monetbil
+          </button>
+        </form>
+        <p class="pay-note">Mobile Money · Orange Money · MTN MoMo</p>
+        <p class="pay-error" id="pay-error" hidden></p>
+      </div>
+
+      <!-- Étape 2 : visible uniquement après paiement validé -->
+      <div class="pay-card success" id="koltobox-step" hidden>
+        <div class="check" aria-hidden="true">✓</div>
+        <h3>Merci pour votre soutien&nbsp;!</h3>
+        <p>Paiement confirmé. Continuez ci-dessous&nbsp;:</p>
+        <a class="btn btn-sky btn-block" id="koltobox-btn" target="_blank" rel="noopener">Koltobox</a>
+      </div>
+
+      <div class="pay-card pending" id="verify-step" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Vérification du paiement…</p>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section section-alt" id="contact">
+      <h2 class="section-title">Nous joindre</h2>
+      <div class="contact-grid">
+        <a class="contact-tile" id="c-whatsapp" target="_blank" rel="noopener">
+          <span class="contact-icon" aria-hidden="true">💬</span><span>WhatsApp</span>
+        </a>
+        <a class="contact-tile" id="c-phone">
+          <span class="contact-icon" aria-hidden="true">📞</span><span>Appeler</span>
+        </a>
+        <a class="contact-tile" id="c-email">
+          <span class="contact-icon" aria-hidden="true">✉️</span><span>E-mail</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="brand-cross small" aria-hidden="true"></span>
+    <p>© <span id="year"></span> Association La Secouriste</p>
+  </footer>
+
+  <!-- ===== Navigation mobile (bas d'écran) ===== -->
+  <nav class="tabbar" aria-label="Navigation mobile">
+    <a href="#accueil" class="tab active"><span class="tab-ic">⌂</span>Accueil</a>
+    <a href="#missions" class="tab"><span class="tab-ic">✚</span>Missions</a>
+    <a href="#galerie" class="tab"><span class="tab-ic">▣</span>Galerie</a>
+    <a href="#soutenir" class="tab tab-gold"><span class="tab-ic">♥</span>Don</a>
+    <a href="#contact" class="tab"><span class="tab-ic">☎</span>Contact</a>
+  </nav>
+
+  <!-- ===== Visionneuse photo ===== -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" aria-label="Fermer">×</button>
+    <button class="lb-prev" aria-label="Précédente">‹</button>
+    <img alt="" id="lb-img">
+    <button class="lb-next" aria-label="Suivante">›</button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
