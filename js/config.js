@@ -27,7 +27,7 @@ window.SITE_CONFIG = {
 
   /* ---------- Contact ---------- */
   contact: {
-    phone: "+237600000000",
+    phone: "+237698442444",
     whatsapp: "237600000000", // sans + ni espaces
     email: "lasecouriste@outlook.de"
   }
