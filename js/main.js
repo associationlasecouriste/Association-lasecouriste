@@ -261,3 +261,21 @@
   }
   handleReturn();
 })();
+
+/* ---------- Copier le numéro Mobile Money ---------- */
+(function () {
+  var btn = document.getElementById("momo-copy");
+  var msg = document.getElementById("momo-copied");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var num = btn.getAttribute("data-number");
+    var done = function () { msg.textContent = "Numéro copié : " + num; };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(num).then(done, function () { msg.textContent = num; });
+    } else {
+      var t = document.createElement("textarea"); t.value = num; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); done(); } catch (e) { msg.textContent = num; }
+      document.body.removeChild(t);
+    }
+  });
+})();

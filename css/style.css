@@ -307,3 +307,20 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
   .stats { padding: 2rem 1rem; }
   .stat-label { font-size: .9rem; }
 }
+
+/* ---------- Don direct Mobile Money ---------- */
+.momo-card { margin-top: 1.4rem; border-top-color: var(--sky); text-align: center; }
+.momo-card h3 { font-size: 1.2rem; margin: 0 0 .4rem; }
+.momo-sub { color: var(--muted); font-size: .92rem; margin: 0 0 1rem; }
+.momo-number {
+  display: flex; align-items: center; justify-content: center; gap: .8rem; flex-wrap: wrap;
+  background: var(--sky-light); border-radius: 16px; padding: .9rem 1rem;
+}
+.momo-tel { font-size: clamp(1.25rem, 5.5vw, 1.55rem); font-weight: 800; color: var(--ink); text-decoration: none; letter-spacing: .02em; white-space: nowrap; }
+.momo-copied { min-height: 1.2em; font-size: .85rem; color: var(--sky-dark); margin: .5rem 0 .3rem; }
+.momo-warning {
+  text-align: left; background: #FFF4E5; border-left: 4px solid #E08A00; border-radius: 12px;
+  padding: .9rem 1rem; font-size: .85rem; color: #5A3A00;
+}
+.momo-warning ul { margin: .5rem 0 0; padding-left: 1.1rem; }
+.momo-warning li { margin-bottom: .3rem; }
