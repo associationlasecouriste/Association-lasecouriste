@@ -1,7 +1,8 @@
 # La Secouriste — site de l'association
 
 Site statique (HTML / CSS / JS, sans dépendance), pensé d'abord pour téléphone.
-Couleurs : bleu ciel, blanc, or.
+Couleurs : bleu ciel, blanc, or. Style épuré inspiré d'Apple (grande typographie, cartes
+arrondies, animations douces, barre de navigation flottante sur téléphone).
 
 ## Structure
 
