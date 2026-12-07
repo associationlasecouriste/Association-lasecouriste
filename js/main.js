@@ -149,15 +149,35 @@
   /* ---------------------------------------------------------
      En-tête, image d'accueil, onglet actif, apparitions, compteurs
      --------------------------------------------------------- */
-  var topbar = $("#topbar"), heroImg = $("#hero-img");
+  var topbar = $("#topbar");
   var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  // Ouverture cinéma : une seule fois par visite, jamais au retour d'un paiement
+  var INTRO_KEY = "ls_intro_seen", seen = false;
+  try { seen = !!sessionStorage.getItem(INTRO_KEY); sessionStorage.setItem(INTRO_KEY, "1"); } catch (_) {}
+  if (seen || reduce || location.search.indexOf("status=") !== -1 || (location.hash && location.hash !== "#accueil")) {
+    document.body.classList.add("no-intro");
+  } else {
+    setTimeout(function () { var it = $("#intro"); if (it) it.remove(); }, 3400);
+  }
+
+  // Scènes : l'image s'éclaire et se recadre au fil du défilement
+  var scenes = $$(".scene");
+  function updateScenes() {
+    if (reduce) return;
+    var vh = window.innerHeight;
+    scenes.forEach(function (sc) {
+      var r = sc.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 1.1)));
+      sc.style.setProperty("--p", p.toFixed(3));
+    });
+  }
+
   var ticking = false;
   function onScroll() {
     topbar.classList.toggle("scrolled", window.scrollY > 10);
-    if (heroImg && !reduce) {
-      var k = Math.min(window.scrollY / (window.innerHeight * 0.6), 1);
-      heroImg.style.transform = "scale(" + (1.08 - 0.08 * k).toFixed(4) + ")";
-    }
+    updateScenes();
     ticking = false;
   }
   window.addEventListener("scroll", function () {
